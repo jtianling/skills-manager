@@ -19,7 +19,7 @@ export interface DeployedSkill {
 export interface ToolConfig {
   name: ToolName;
   displayName: string;
-  skillsDir: string;
+  skillsDir?: string;
   globalSkillsDir: string;
   supportsLink: boolean;
   native: boolean;

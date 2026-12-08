@@ -27,7 +27,7 @@ AIコーディングツールのための統合スキルマネージャーです
 | Cursor | ネイティブ | `.agents/skills` |
 | OpenClaw | シンボリックリンクブリッジ | `skills -> .agents/skills` |
 | OpenCode | ネイティブ | `.agents/skills` |
-| Antigravity | ネイティブ | `.agents/skills` |
+| Antigravity (agy) | グローバルのみ (`-g`) | — |
 | Gemini CLI | ネイティブ | `.agents/skills` |
 | GitHub Copilot | ネイティブ | `.agents/skills` |
 | Cline | ネイティブ | `.agents/skills` |

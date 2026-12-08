@@ -27,7 +27,7 @@
 | Cursor | أصلي | `.agents/skills` |
 | OpenClaw | جسر روابط رمزية | `skills -> .agents/skills` |
 | OpenCode | أصلي | `.agents/skills` |
-| Antigravity | أصلي | `.agents/skills` |
+| Antigravity (agy) | عام فقط (`-g`) | — |
 | Gemini CLI | أصلي | `.agents/skills` |
 | GitHub Copilot | أصلي | `.agents/skills` |
 | Cline | أصلي | `.agents/skills` |

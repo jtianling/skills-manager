@@ -36,13 +36,13 @@ export async function promptAgents(
   configuredTools?: string[],
   lockConfigured = false,
 ): Promise<string[]> {
-  const listedTools = getListedTools();
+  const listedTools = getListedTools().filter(t => TOOL_CONFIGS[t].skillsDir);
   const nativeListedTools = listedTools.filter((t) => TOOL_CONFIGS[t].native);
   const symlinkListedTools = listedTools.filter((t) => !TOOL_CONFIGS[t].native);
 
   const nativeNames = nativeListedTools.map((t) => TOOL_CONFIGS[t].displayName).join(', ');
   const hasNativeConfigured = configuredTools?.some((t) => TOOL_CONFIGS[t as ToolName]?.native);
-  const hasSymlinkConfigured = configuredTools?.some((t) => !TOOL_CONFIGS[t as ToolName]?.native);
+  const hasSymlinkConfigured = configuredTools?.some((t) => TOOL_CONFIGS[t as ToolName]?.symlinkDir);
   const anyConfigured = (hasNativeConfigured || hasSymlinkConfigured) ?? false;
 
   const choices = [

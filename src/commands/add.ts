@@ -1,3 +1,4 @@
+import { validateAgentScope } from '../utils/agent-scope.js';
 import { Command } from 'commander';
 import { SKILLS_MANAGER_DIR } from '../constants.js';
 import { SkillsService, filterByTargetAgents, skillMatchesAgents, readSkillTargetAgents } from '../services/skills.js';
@@ -781,11 +782,15 @@ async function executeAddFromCollection(ref: string, options: AddOptions): Promi
   const deployMode = options.copy ? 'copy' : 'link';
 
   console.log(`\nDeploying to [${selectedAgents.join(', ')}]...`);
-  const deployResults = await deploySkills(
-    installedNames, skillsService, deployer, scanner, deployMode, options.json,
-  );
+  const deployResults = options.global
+    ? await deploySkillsGlobal(
+      installedNames, skillsService, deployer, selectedAgents, deployMode, options.json,
+    )
+    : await deploySkills(
+      installedNames, skillsService, deployer, scanner, deployMode, options.json,
+    );
 
-  ensureSymlinkBridges(selectedAgents, deployer);
+  if (!options.global) ensureSymlinkBridges(selectedAgents, deployer);
 
   if (options.json) {
     jsonOutput({
@@ -801,6 +806,7 @@ export async function executeAdd(
   arg: string | undefined,
   options: AddOptions
 ): Promise<void> {
+  validateAgentScope(options);
   if (options.json || options.y) {
     if (!options.all) options.all = true;
     if (!options.agent?.length && !options.sameAgents) options.sameAgents = true;

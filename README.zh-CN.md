@@ -27,7 +27,7 @@
 | Cursor | 原生 | `.agents/skills` |
 | OpenClaw | Symlink bridge | `skills -> .agents/skills` |
 | OpenCode | 原生 | `.agents/skills` |
-| Antigravity | 原生 | `.agents/skills` |
+| Antigravity (agy) | 仅全局 (`-g`) | — |
 | Gemini CLI | 原生 | `.agents/skills` |
 | GitHub Copilot | 原生 | `.agents/skills` |
 | Cline | 原生 | `.agents/skills` |

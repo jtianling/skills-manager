@@ -1,5 +1,6 @@
 import { lstatSync } from 'fs';
 import { dirname, isAbsolute, join, relative, resolve } from 'path';
+import { validateAgentScope } from '../utils/agent-scope.js';
 import { Command } from 'commander';
 import { SKILLS_MANAGER_DIR } from '../constants.js';
 import { SkillsService } from '../services/skills.js';
@@ -532,6 +533,7 @@ export async function executeRemove(
   name: string | undefined,
   options: RemoveOptions = {},
 ): Promise<void> {
+  validateAgentScope(options);
   if (options.json || options.y) {
     if (!options.all) options.all = true;
     if (!options.agent?.length && !options.sameAgents) options.sameAgents = true;
@@ -589,6 +591,13 @@ export async function executeRemove(
   if (name && skillNames.length === 1 && isPositionalGroup(name, options)) {
     await removeByGroup(name, { ...options, all: true });
     return;
+  }
+
+  if (options.global && skillNames.length === 0) {
+    const message = 'Specify a skill, repository, or group for global removal.';
+    if (options.json) jsonError(message, 'MISSING_TARGET');
+    else console.error(message);
+    process.exit(1);
   }
 
   if (skillNames.length === 0 && !options.all) {

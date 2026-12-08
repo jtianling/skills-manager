@@ -27,7 +27,7 @@ AI 코딩 도구를 위한 통합 스킬 매니저입니다. 스킬을 `~/.skill
 | Cursor | 네이티브 | `.agents/skills` |
 | OpenClaw | 심볼릭 링크 브리지 | `skills -> .agents/skills` |
 | OpenCode | 네이티브 | `.agents/skills` |
-| Antigravity | 네이티브 | `.agents/skills` |
+| Antigravity (agy) | 전역 전용 (`-g`) | — |
 | Gemini CLI | 네이티브 | `.agents/skills` |
 | GitHub Copilot | 네이티브 | `.agents/skills` |
 | Cline | 네이티브 | `.agents/skills` |

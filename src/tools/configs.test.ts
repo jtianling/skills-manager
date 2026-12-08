@@ -16,10 +16,15 @@ describe('TOOL_CONFIGS', () => {
     }
   });
 
-  it('all tools have skillsDir as .agents/skills', () => {
+  it('only project tools have the shared skills directory', () => {
     for (const toolName of SUPPORTED_TOOLS) {
       const config = TOOL_CONFIGS[toolName];
-      expect(config.skillsDir, `${toolName} skillsDir`).toBe(AGENTS_SKILLS_DIR);
+      if (toolName === 'antigravity') {
+        expect(config.skillsDir).toBeUndefined();
+        expect(config.globalSkillsDir).toBe(TOOL_CONFIGS['gemini-cli'].globalSkillsDir);
+      } else {
+        expect(config.skillsDir).toBe(AGENTS_SKILLS_DIR);
+      }
     }
   });
 
@@ -47,7 +52,7 @@ describe('TOOL_CONFIGS', () => {
   it('native tools have native=true and no symlinkDir', () => {
     const nativeTools = [
       'codex', 'cursor', 'opencode', 'gemini-cli', 'github-copilot', 'cline',
-      'amp', 'antigravity', 'warp', 'kimi-cli', 'replit', 'universal',
+      'amp', 'warp', 'kimi-cli', 'replit', 'universal',
       'deepagents', 'firebender',
     ] as const;
     for (const toolName of nativeTools) {
@@ -108,6 +113,7 @@ describe('normalizeProjectAgents', () => {
 
     expect(result).toContain('codex');
     expect(result).toContain('cursor');
+    expect(result).not.toContain('antigravity');
     expect(result).not.toContain('agents-skills-standard');
     expect(result).not.toContain('claude-code');
   });

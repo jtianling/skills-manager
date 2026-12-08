@@ -27,7 +27,7 @@ Alle Skills werden in `.agents/skills/` bereitgestellt. Native Tools lesen diese
 | Cursor | Nativ | `.agents/skills` |
 | OpenClaw | Symlink-Brücke | `skills -> .agents/skills` |
 | OpenCode | Nativ | `.agents/skills` |
-| Antigravity | Nativ | `.agents/skills` |
+| Antigravity (agy) | Nur global (`-g`) | — |
 | Gemini CLI | Nativ | `.agents/skills` |
 | GitHub Copilot | Nativ | `.agents/skills` |
 | Cline | Nativ | `.agents/skills` |

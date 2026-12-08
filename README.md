@@ -27,7 +27,7 @@ All skills deploy to `.agents/skills/`. Native tools read that directory directl
 | Cursor | Native | `.agents/skills` |
 | OpenClaw | Symlink bridge | `skills -> .agents/skills` |
 | OpenCode | Native | `.agents/skills` |
-| Antigravity | Native | `.agents/skills` |
+| Antigravity (agy) | Global only (`-g`) | — |
 | Gemini CLI | Native | `.agents/skills` |
 | GitHub Copilot | Native | `.agents/skills` |
 | Cline | Native | `.agents/skills` |

@@ -47,7 +47,7 @@ qoder, qwen-code, replit, universal, warp, zencoder
 | Windsurf | windsurf | No | .agents/skills | .windsurf/skills | ~/.codeium/windsurf/skills | Yes |
 | Goose | goose | No | .agents/skills | .goose/skills | ~/.config/goose/skills | Yes |
 | Amp | amp | Yes | .agents/skills | - | ~/.config/agents/skills | No |
-| Antigravity | antigravity | Yes | .agents/skills | - | ~/.gemini/antigravity/skills | No |
+| Antigravity (agy) | antigravity | No | - | - | ~/.gemini/skills | Yes (仅全局) |
 | Augment | augment | No | .agents/skills | .augment/skills | ~/.augment/skills | No |
 | Warp | warp | Yes | .agents/skills | - | ~/.agents/skills | No |
 | Kimi Code CLI | kimi-cli | Yes | .agents/skills | - | ~/.config/agents/skills | No |
@@ -75,16 +75,16 @@ qoder, qwen-code, replit, universal, warp, zencoder
 | Pochi | pochi | No | .agents/skills | .pochi/skills | ~/.pochi/skills | No |
 | AdaL | adal | No | .agents/skills | .adal/skills | ~/.adal/skills | No |
 
-所有工具的 `skillsDir` SHALL 为 `.agents/skills`.
+支持项目部署的工具的 `skillsDir` SHALL 为 `.agents/skills`.
 
-#### Scenario: All tools have skillsDir as .agents/skills
+#### Scenario: Project tools have skillsDir as .agents/skills
 
 - **WHEN** 遍历 TOOL_CONFIGS 中所有 45 个工具
-- **THEN** 每个工具的 skillsDir 均为 `.agents/skills`
+- **THEN** 支持项目部署的工具的 skillsDir 均为 `.agents/skills`
 
 #### Scenario: Native tools have native=true
 
-- **WHEN** 查询 codex, cursor, opencode, gemini-cli, github-copilot, cline, amp, antigravity, warp, kimi-cli, replit, universal, deepagents, firebender 的 ToolConfig
+- **WHEN** 查询 codex, cursor, opencode, gemini-cli, github-copilot, cline, amp, warp, kimi-cli, replit, universal, deepagents, firebender 的 ToolConfig
 - **THEN** native 为 true 且 symlinkDir 为 undefined
 
 #### Scenario: Non-native tools have native=false with symlinkDir
@@ -110,16 +110,16 @@ qoder, qwen-code, replit, universal, warp, zencoder
 |------|------|------|
 | name | ToolName | 工具标识符 |
 | displayName | string | 显示名称 |
-| skillsDir | string | 统一为 `.agents/skills` |
+| skillsDir | string? | 统一为 `.agents/skills` |
 | globalSkillsDir | string | 全局 skills 目录路径 |
 | supportsLink | boolean | 是否支持 symlink 部署 skill |
 | native | boolean | 是否原生支持 `.agents/skills` |
 | symlinkDir | string? | 非原生工具的 symlink 源路径 |
 | showInList | boolean | 交互选择是否显示 |
 
-所有工具的 `skillsDir` SHALL 为 `.agents/skills`.
+支持项目部署的工具的 `skillsDir` SHALL 为 `.agents/skills`.
 
-Native 工具 (codex, cursor, opencode, gemini-cli, github-copilot, cline, amp, antigravity, warp, kimi-cli, replit, universal, deepagents, firebender) 的 `native` SHALL 为 true, `symlinkDir` SHALL 为 undefined.
+Native 工具 (codex, cursor, opencode, gemini-cli, github-copilot, cline, amp, warp, kimi-cli, replit, universal, deepagents, firebender) 的 `native` SHALL 为 true, `symlinkDir` SHALL 为 undefined.
 
 Non-native 工具 (claude-code, openclaw, kilo, roo, kiro-cli, trae, trae-cn, codebuddy, windsurf, goose, augment, command-code, continue, cortex, crush, droid, iflow-cli, junie, kode, mcpjam, mistral-vibe, mux, openhands, pi, qoder, qwen-code, zencoder, neovate, pochi, adal) 的 `native` SHALL 为 false, `symlinkDir` SHALL 为对应的工具目录路径.
 
@@ -183,7 +183,9 @@ Native 工具直接读取 `.agents/skills/`, non-native 工具通过 symlink 桥
 
 **项目级** (无 `-g`):
 1. "Agents Skills Standard" — 聚合显示所有 native 且 `showInList=true` 的工具名称, 选中时表示部署 `.agents/skills/`
-2. 每个 non-native 且 `showInList=true` 的工具单独显示, 标注 symlink 关系
+2. 每个有项目桥接目录的 non-native 且 `showInList=true` 的工具单独显示, 标注 symlink 关系
+
+Antigravity (agy) 仅支持全局部署.  项目级选择和扫描排除它, 显式指定 `-a antigravity` 时报错并提示使用 `-g`.
 
 **全局级** (`-g`):
 1. 每个 `showInList=true` 的工具独立显示 (无聚合选项)
@@ -197,7 +199,7 @@ Native 工具直接读取 `.agents/skills/`, non-native 工具通过 symlink 桥
 
 - **WHEN** 用户进入 agent 选择 (`add` 命令, 无 `-g`)
 - **THEN** 工具选择列表显示 "Agents Skills Standard" 选项, 后跟 native 工具名称列表
-- **AND** 每个 non-native 且 showInList=true 的工具单独显示
+- **AND** 每个有项目桥接目录的 non-native 且 showInList=true 的工具单独显示
 
 #### Scenario: 全局级 UI displays individual agents
 

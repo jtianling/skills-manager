@@ -185,11 +185,10 @@ export const TOOL_CONFIGS: Record<ToolName, ToolConfig> = {
   },
   'antigravity': {
     name: 'antigravity',
-    displayName: 'Antigravity',
-    skillsDir: AGENTS_SKILLS_DIR,
-    globalSkillsDir: join(home, '.gemini/antigravity/skills'),
+    displayName: 'Antigravity (agy)',
+    globalSkillsDir: join(home, '.gemini/skills'),
     supportsLink: true,
-    native: true,
+    native: false,
     showInList: true,
   },
   'augment': {

@@ -27,7 +27,7 @@ Todas as skills são implantadas em `.agents/skills/`. Ferramentas nativas leem 
 | Cursor | Nativo | `.agents/skills` |
 | OpenClaw | Ponte de symlink | `skills -> .agents/skills` |
 | OpenCode | Nativo | `.agents/skills` |
-| Antigravity | Nativo | `.agents/skills` |
+| Antigravity (agy) | Somente global (`-g`) | — |
 | Gemini CLI | Nativo | `.agents/skills` |
 | GitHub Copilot | Nativo | `.agents/skills` |
 | Cline | Nativo | `.agents/skills` |

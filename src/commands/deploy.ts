@@ -1,3 +1,4 @@
+import { validateAgentScope } from '../utils/agent-scope.js';
 import { Command } from 'commander';
 import { join } from 'path';
 import { existsSync, readdirSync } from 'fs';
@@ -17,7 +18,7 @@ import { DeployOptions, SkillInfo, ToolName, collect } from '../types.js';
 import {
   loadGroupsData,
   promptAgents,
-  promptAgentsGlobal,
+  resolveTargetAgents,
   promptSkills,
 } from '../utils/prompts.js';
 import { ensureSetup } from './setup.js';
@@ -46,7 +47,9 @@ async function executeDeployGlobal(
   deployer: Deployer,
   options: DeployOptions,
 ): Promise<void> {
-  const selectedAgents = await promptAgentsGlobal() as ToolName[];
+  const selectedAgents = await resolveTargetAgents(
+    options, () => new DeploymentScanner(process.cwd()).getConfiguredTools(), true,
+  );
 
   if (selectedAgents.length === 0) {
     console.log('No agents selected');
@@ -57,7 +60,9 @@ async function executeDeployGlobal(
 
   const allSkills = skillsService.getAllSkills();
   const groupsData = loadGroupsData(new GroupsService());
-  const selectedSkillNames = await promptSkills(allSkills, deployedGlobalNames, groupsData);
+  const selectedSkillNames = options.all
+    ? allSkills.map(skill => skill.name)
+    : await promptSkills(allSkills, deployedGlobalNames, groupsData);
 
   if (selectedSkillNames.length === 0) {
     console.log('No skills selected');
@@ -79,6 +84,7 @@ async function executeDeployGlobal(
 }
 
 export async function executeDeploy(options: DeployOptions): Promise<void> {
+  validateAgentScope(options.refresh ? { ...options, global: false } : options);
   if (options.refresh) {
     await ensureSetup();
     await executeDeployRefresh(options);

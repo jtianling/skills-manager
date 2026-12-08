@@ -57,7 +57,8 @@ describe('DeploymentScanner', () => {
       expect(tools).toContain('cursor');
       expect(tools).toContain('gemini-cli');
       expect(tools).toContain('opencode');
-      expect(tools).toContain('antigravity');
+      expect(tools).not.toContain('antigravity');
+      expect(scanner.isToolConfigured('antigravity')).toBe(false);
       expect(tools).toContain('cline');
     });
 

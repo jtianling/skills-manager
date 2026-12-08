@@ -27,7 +27,7 @@ Tutte le skill vengono distribuite in `.agents/skills/`. Gli strumenti nativi le
 | Cursor | Nativo | `.agents/skills` |
 | OpenClaw | Ponte symlink | `skills -> .agents/skills` |
 | OpenCode | Nativo | `.agents/skills` |
-| Antigravity | Nativo | `.agents/skills` |
+| Antigravity (agy) | Solo globale (`-g`) | — |
 | Gemini CLI | Nativo | `.agents/skills` |
 | GitHub Copilot | Nativo | `.agents/skills` |
 | Cline | Nativo | `.agents/skills` |

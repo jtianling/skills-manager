@@ -22,7 +22,7 @@
 | `goose` | Goose | Symlink bridge | `.goose/skills` | `~/.config/goose/skills` | Yes |
 | `adal` | AdaL | Symlink bridge | `.adal/skills` | `~/.adal/skills` | - |
 | `amp` | Amp | Native | `.agents/skills` | `~/.config/agents/skills` | - |
-| `antigravity` | Antigravity | Native | `.agents/skills` | `~/.gemini/antigravity/skills` | Yes |
+| `antigravity` | Antigravity (agy) | Global only | — | `~/.gemini/skills` | Yes |
 | `augment` | Augment | Symlink bridge | `.augment/skills` | `~/.augment/skills` | - |
 | `command-code` | Command Code | Symlink bridge | `.commandcode/skills` | `~/.commandcode/skills` | - |
 | `continue` | Continue | Symlink bridge | `.continue/skills` | `~/.continue/skills` | - |

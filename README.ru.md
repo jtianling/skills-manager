@@ -27,7 +27,7 @@
 | Cursor | Нативный | `.agents/skills` |
 | OpenClaw | Мост через симлинк | `skills -> .agents/skills` |
 | OpenCode | Нативный | `.agents/skills` |
-| Antigravity | Нативный | `.agents/skills` |
+| Antigravity (agy) | Только глобально (`-g`) | — |
 | Gemini CLI | Нативный | `.agents/skills` |
 | GitHub Copilot | Нативный | `.agents/skills` |
 | Cline | Нативный | `.agents/skills` |

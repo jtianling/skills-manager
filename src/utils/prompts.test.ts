@@ -10,6 +10,7 @@ import {
   getSourceSuffix,
   loadGroupsData,
   promptAgents,
+  promptAgentsGlobal,
   promptSkills,
   promptSkillsToInstall,
   promptSkillsToUninstall,
@@ -31,6 +32,14 @@ describe('prompts', () => {
     expect(choices[0].name).toContain('Codex');
     expect(choices[0].value).toBe('agents-skills-standard');
     expect(choices.some((choice) => choice.value === 'codex')).toBe(false);
+  });
+
+  it('offers Antigravity only in the global selector', async () => {
+    await promptAgents();
+    await promptAgentsGlobal();
+    const [project, global] = vi.mocked(interactiveCheckbox).mock.calls;
+    expect(project[0].choices.some(c => c.name.includes('Antigravity'))).toBe(false);
+    expect(global[0].choices.some(c => c.value === 'antigravity')).toBe(true);
   });
 
   it('builds grouped uninstall choices with unchecked defaults', async () => {
