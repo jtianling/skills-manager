@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { mkdirSync, rmSync, existsSync, writeFileSync, symlinkSync } from 'fs';
+import { mkdirSync, realpathSync, rmSync, existsSync, writeFileSync, symlinkSync } from 'fs';
 import { join } from 'path';
 import { tmpdir } from 'os';
 
@@ -8,6 +8,8 @@ vi.mock('../utils/interactive-select.js', () => ({
 }));
 
 import * as constants from '../constants.js';
+import { DeploymentManifestService } from '../services/deployment-manifest.js';
+import { DeploymentsRegistryService } from '../services/deployments-registry.js';
 import { executeRemove } from './remove.js';
 import { GroupsService } from '../services/groups.js';
 import { interactiveCheckbox } from '../utils/interactive-select.js';
@@ -75,6 +77,30 @@ describe('remove command', () => {
     await executeRemove('code-review', {});
 
     expect(existsSync(deployedPath)).toBe(false);
+  });
+
+  it('test_remove_batch_unpins_removed_names_and_preserves_other_pins', async () => {
+    const service = new DeploymentManifestService();
+    const names = ['one', 'two', 'keep'];
+    for (const name of names) {
+      const source = createSkill(testManagerDir, 'custom', name);
+      symlinkSync(source, join(testProjectDir, '.agents', 'skills', name));
+    }
+    service.writeManifest(testProjectDir, {
+      mode: 'link',
+      followGroups: ['team'],
+      pinnedSkills: names.map(name => `custom/${name}`),
+      deployedAt: new Date().toISOString(),
+    });
+
+    await executeRemove(undefined, { y: true, skill: ['one', 'two'] });
+
+    const expected = { pinnedSkills: ['custom/keep'], followGroups: ['team'] };
+    expect(service.readManifest(testProjectDir)).toMatchObject(expected);
+    expect(new DeploymentsRegistryService().list()).toContainEqual(
+      expect.objectContaining({ ...expected, path: realpathSync(testProjectDir) }),
+    );
+    expect(existsSync(join(testProjectDir, '.agents/skills/keep'))).toBe(true);
   });
 
   it('exits when skill not found in deployed skills', async () => {

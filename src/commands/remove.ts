@@ -1,10 +1,12 @@
 import { lstatSync } from 'fs';
-import { dirname, isAbsolute, join, relative, resolve } from 'path';
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'path';
 import { validateAgentScope } from '../utils/agent-scope.js';
 import { Command } from 'commander';
 import { SKILLS_MANAGER_DIR } from '../constants.js';
 import { SkillsService } from '../services/skills.js';
 import { GroupsService } from '../services/groups.js';
+import { DeploymentManifestService } from '../services/deployment-manifest.js';
+import { DeploymentsRegistryService } from '../services/deployments-registry.js';
 import { DeploymentScanner, type ScannedSkill } from '../services/scanner.js';
 import { Deployer } from '../services/deployer.js';
 import { readSymlinkTarget } from '../utils/fs.js';
@@ -148,11 +150,32 @@ function findMatchingRepoSkills(
   return [...matchedSkills.values()];
 }
 
+function unpinProjectSkills(skillNames: string[]): void {
+  const root = process.cwd();
+  const service = new DeploymentManifestService();
+  const manifest = service.readManifest(root);
+  if (!manifest) return;
+
+  const names = new Set(skillNames);
+  const pinnedSkills = manifest.pinnedSkills.filter(key => !names.has(basename(key)));
+  if (pinnedSkills.length === manifest.pinnedSkills.length) return;
+
+  const deployedAt = new Date().toISOString();
+  new DeploymentsRegistryService().recordDeploy(root, {
+    mode: manifest.mode,
+    followGroups: manifest.followGroups,
+    pinnedSkills,
+    lastDeployedAt: deployedAt,
+  });
+  service.writeManifest(root, { ...manifest, pinnedSkills, deployedAt });
+}
+
 function removeSkillNames(
   skillNames: string[],
   deployer: Deployer,
   json?: boolean,
 ): Array<{ name: string }> {
+  unpinProjectSkills(skillNames);
   const removed: Array<{ name: string }> = [];
   for (const skillName of skillNames) {
     deployer.removeSkill(skillName);
